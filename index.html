@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><body>
+<h1>Weather Dashboard</h1>
+<input id='city' placeholder='City'><button onclick='getWeather()'>Search</button>
+<div id='out'></div>
+<script>
+async function getWeather(){
+try{
+let c=city.value;
+let r=await fetch(`https://wttr.in/${c}?format=j1`);
+let d=await r.json();
+out.innerHTML=`Temperature: ${d.current_condition[0].temp_C}°C<br>Humidity: ${d.current_condition[0].humidity}%<br>Wind: ${d.current_condition[0].windspeedKmph} km/h`;
+}catch(e){out.innerHTML='Error fetching weather';}
+}
+</script></body></html>
